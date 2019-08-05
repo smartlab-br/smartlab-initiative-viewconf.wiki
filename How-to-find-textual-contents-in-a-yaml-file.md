@@ -54,3 +54,13 @@ If you need to change the order of the parameters, refer to the sibling ```args`
 ## Double interpolation
 
 You might find exceptional cases where the same content holds the two kinds of interpolations - ```{}``` and ```{n}```. In such situations, the datahub-api will run an interpolation (replacing ```{}```) and then leave the rest of the assertion (```{n}``` placeholders) to the front-end for a number of reasons.
+
+# Additional hints for YAML editing
+
+## Character escaping
+
+Whenever you need to use double quotes INSIDE a content, use a ```\"```, otherwise the YAML won't work. If you're using single quotation to enclose all the content, the escaping ```\``` should be placed when a single quote is needed INSIDE the text
+
+## Breaking lines
+
+Sometimes the text is too long to be edited in a single line. In those cases, just break the line and keep the indentation of the text consistent (under the first letter of the content). As long as there's only one opening and one closing ```"```, the YAML reading should be fine.
