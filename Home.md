@@ -1,0 +1,6 @@
+Welcome to the smartlab-initiative-viewconf wiki!
+
+# Getting started
+
+This repository holds the content code for the front-end of the [Smartlab Initiative](https://smartlabbr.org). We invite all the community to join us in our mission and contribute. Since it's a resource repo, that just describes content, please refer to the [front-end project wiki](https://github.com/smartlab-br/smartlab-initiative/wiki) to understand the whole context and start contributing.
+
