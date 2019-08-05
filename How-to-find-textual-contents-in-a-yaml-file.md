@@ -4,7 +4,7 @@ There's a set of attributes that mark textual contents.
 
 ## ```title```, ```label``` and ```fixed```:
 
-Those attributes are plain text and can have HTML markup (such as <br/>, <b></b>, <i></i>).
+Those attributes are plain text and can have HTML markup (such as ```<br/>```, ```<b></b>```, ```<i></i>```).
 
 ```
 title: "Produto Interno Bruto - PIB (por Mil Reais)"
@@ -40,9 +40,17 @@ content:
             casasDecimais: 1
 ```
 
-# Template YAML files
+# Template YAML files (inside ```cards``` folder)
 
 Some YAML files are partially filled by the datahub-api. Such cases require extra attention, for all content attributes before-mentioned may hold a different kind of interpolation (without number - {}). They can be moved inside the content, but its number must be kept during translation.
 
+```yaml
+content:
+      template: "Em destaque, a situação da UF em relação aos municípios de seu âmbito nos quais se apurou haver {}. No mapa, comparam-se distintos municípios quanto à existência dessa ação do poder público. A escala vai do branco (menor percentual) para o azul (maior percentual de municípios na UF)."
 ```
-```
+
+If you need to change the order of the parameters, refer to the sibling ```args``` attribute. By changing their order, the interpolation will automatically build the text based on the new positions. All API interpolation should be identifiable by the presence of a ```base_object```, declared in the leading ```api_obj_collection```, under the ```instances``` attribute. If there are numbered placeholders (```{n}```) and args without a ```base_object```, there's a double interpolation going on.
+
+## Double interpolation
+
+You might find exceptional cases where the same content holds the two kinds of interpolations - ```{}``` and ```{n}```. In such situations, the datahub-api will run an interpolation (replacing ```{}```) and then leave the rest of the assertion (```{n}``` placeholders) to the front-end for a number of reasons.
