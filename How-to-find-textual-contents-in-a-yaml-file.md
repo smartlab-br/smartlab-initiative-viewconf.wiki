@@ -6,7 +6,7 @@ There's a set of attributes that mark textual contents.
 
 Those attributes are plain text and can have HTML markup (such as ```<br/>```, ```<b></b>```, ```<i></i>```).
 
-```
+```yaml
 title: "Produto Interno Bruto - PIB (por Mil Reais)"
 ```
 
